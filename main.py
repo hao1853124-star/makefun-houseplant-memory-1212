@@ -42,6 +42,11 @@ def validate(line: str) -> list[str]:
         bad.append("the guilt must arrive dressed as courtesy")
     if "!" in line:
         bad.append("passive aggression never raises its voice")
+    if "\t" in line:
+        bad.append("must not contain tabs")
+    words = low.split()
+    if any(a == b for a, b in zip(words, words[1:])):
+        bad.append("must not repeat a word back to back")
     return bad
 
 
